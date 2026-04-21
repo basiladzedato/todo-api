@@ -2,10 +2,12 @@ from flask import Flask, jsonify, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_jwt_extended import JWTManager, create_access_token, jwt_required
 from flask_bcrypt import Bcrypt
+from flask_cors import CORS
 
 
 app = Flask(__name__)
 
+CORS(app)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///todos.db"
 app.config["JWT_SECRET_KEY"] = "your-secret-key"
 db = SQLAlchemy(app)
